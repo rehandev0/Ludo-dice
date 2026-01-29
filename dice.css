@@ -1,0 +1,109 @@
+body {
+    background-color: rgb(3, 19, 63);
+}
+
+.dice-box {
+    position: absolute;
+    top: 200px;
+    left: 600px;
+    perspective: 800px;
+}
+
+.dice {
+    width: 140px;
+    height: 140px;
+    background-color: rgb(236, 26, 54);
+    transform-style: preserve-3d;
+    animation: dice-spin 5s linear infinite;
+}
+
+.side {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background-color: rgb(236, 26, 54);
+    border: 2px solid black;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.front {
+    transform: translateZ(70px);
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(70px);
+}
+
+.right {
+    transform: rotateY(90deg) translateZ(70px);
+}
+
+.left {
+    transform: rotateY(-90deg) translateZ(70px);
+}
+
+.top {
+    transform: rotateX(90deg) translateZ(70px);
+}
+
+.bottom {
+    transform: rotateX(-90deg) translateZ(70px);
+}
+
+.dot {
+    width: 18px;
+    height: 18px;
+    background: #f7f4f4;
+    border-radius: 50%;
+    margin: auto;
+}
+
+.c {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.tl {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.tr {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.bl {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.br {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+.ml {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.mr {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+@keyframes dice-spin {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
